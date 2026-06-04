@@ -1,0 +1,17 @@
+{
+  "name": "design-system",
+  "version": "1.0.0",
+  "description": "Repo for managing the design tokens in a DESIGN.md file",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "lint:cmp": "designmd lint src/components/DESIGN.md",
+    "lint:base": "designmd lint src/base/DESIGN.md",
+    "test": "npm run lint:base && npm run lint:cmp"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.2.0"
+  }
+}
