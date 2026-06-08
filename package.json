@@ -9,6 +9,7 @@
   "scripts": {
     "lint:cmp": "designmd lint src/components/DESIGN.md",
     "lint:base": "designmd lint src/base/DESIGN.md",
+    "rules": "designmd spec --rules-only --format json > designmd-rules.json",
     "test": "npm run lint:base && npm run lint:cmp"
   },
   "devDependencies": {
