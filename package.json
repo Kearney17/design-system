@@ -7,12 +7,19 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "lint:cmp": "designmd lint src/components/DESIGN.md",
-    "lint:base": "designmd lint src/base/DESIGN.md",
+    "lint": "designmd lint src/DESIGN.md",
+    "generate": "tsx scripts/generate.mts",
+    "generate:base": "tsx scripts/generate.mts --target base",
+    "generate:core": "tsx scripts/generate.mts --target core",
     "rules": "designmd spec --rules-only --format json > designmd-rules.json",
-    "test": "npm run lint:base && npm run lint:cmp"
+    "test": "npm run lint && npm run generate"
+  },
+  "dependencies": {
+    "yaml": "^2"
   },
   "devDependencies": {
-    "@google/design.md": "^0.2.0"
+    "@google/design.md": "^0.2.0",
+    "tsx": "^4",
+    "typescript": "^5"
   }
 }

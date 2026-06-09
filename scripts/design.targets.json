@@ -1,0 +1,34 @@
+{
+  "source": "src/DESIGN.md",
+  "outDir": "dist",
+  "targets": {
+    "base": {
+      "omitTokens": [
+        "components.navbar-top",
+        "components.navbar-tab",
+        "components.navbar-tab-active",
+        "components.navbar-tab-inactive",
+        "components.navbar-search",
+        "components.navbar-avatar",
+        "components.container-header",
+        "components.container-body",
+        "components.container-footer",
+        "components.card",
+        "components.badge-base",
+        "components.badge-brand",
+        "components.badge-success",
+        "components.badge-warn",
+        "components.badge-error",
+        "components.text-input"
+      ],
+      "omitSections": ["Responsive Behavior"],
+      "omitSubsections": ["Top Navigation", "Cards & Containers", "Badges & Chips", "Form Inputs"]
+    },
+    "core": {
+      "_note": "STUB — omit lists to be defined later; currently emits the full superset.",
+      "omitTokens": [],
+      "omitSections": [],
+      "omitSubsections": []
+    }
+  }
+}
