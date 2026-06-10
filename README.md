@@ -70,6 +70,47 @@ The **core** variant is currently full-featured and includes all design tokens a
 
 As the design system evolves, the core variant can be pruned to remove underperforming components while keeping them documented in the canonical source for future reference.
 
+## Using DESIGN.md in Your Project
+
+After generating the target variants, you can integrate them into your project to provide design context to AI assistants and collaborators.
+
+### Option 1: Reference in CLAUDE.md or AGENTS.md
+
+Add a reference to your chosen variant in your project's `CLAUDE.md` or `AGENTS.md` file:
+
+```markdown
+# Project Instructions
+
+## Design System
+
+This project follows the design system defined in [DESIGN.md](path/to/dist/base/DESIGN.md).
+
+When implementing UI components:
+
+- Follow the color palette and token definitions in the frontmatter
+- Adhere to spacing, typography, and component guidelines in the markdown sections
+- Reference token values using the `{colors.token-name}` syntax shown in the file
+```
+
+### Option 2: Add to `.claude/rules` Directory
+
+For projects using the `.claude` directory structure, copy your chosen variant into the rules folder:
+
+```bash
+# Copy the base variant
+cp dist/base/DESIGN.md .claude/rules/DESIGN.md
+
+# Or copy the core variant
+cp dist/core/DESIGN.md .claude/rules/DESIGN.md
+```
+
+Files in `.claude/rules/` are automatically loaded as context, providing the design system specifications without additional configuration.
+
+### Choosing a Variant
+
+- Use **`dist/base/DESIGN.md`** for lightweight projects where you need brand consistency with minimal constraints
+- Use **`dist/core/DESIGN.md`** for projects requiring comprehensive design system coverage
+
 ## How It Works
 
 The generation system uses a config-driven architecture defined in [scripts/design.targets.json](scripts/design.targets.json):
