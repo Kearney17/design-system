@@ -19,10 +19,21 @@
         "components.badge-success",
         "components.badge-warn",
         "components.badge-error",
-        "components.text-input"
+        "components.text-input",
+        "components.icon-standard",
+        "components.datatable-header",
+        "components.datatable-footer",
+        "components.cell-header",
+        "components.cell-data"
       ],
       "omitSections": ["Responsive Behavior"],
-      "omitSubsections": ["Top Navigation", "Cards & Containers", "Badges & Chips", "Form Inputs"]
+      "omitSubsections": [
+        "Top Navigation",
+        "Cards & Containers",
+        "Badges & Chips",
+        "Form Inputs",
+        "Data Tables"
+      ]
     },
     "core": {
       "_note": "STUB — omit lists to be defined later; currently emits the full superset.",
