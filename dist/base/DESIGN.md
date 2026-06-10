@@ -38,18 +38,16 @@ colors:
   on-accent-3: "{colors.secondary}"
 
   success: "#036B69"
-  success-dark: "#023C3A"
+  success-light: "#023C3A"
   on-success: "{colors.neutral-100}"
 
   warn: "#FBB53C"
   on-warn: "{colors.neutral-10}"
 
   error: "#8A0041"
-  error-dark: "#5C002B"
   on-error: "{colors.neutral-100}"
 
   info: "#0B5CAB"
-  info-dark: "#163B92"
 
   canvas: "{colors.neutral-100}"
   surface-1: "{colors.neutral-100}"
@@ -165,7 +163,6 @@ components:
   button-brand-outline-hover:
     backgroundColor: "{colors.neutral-95}"
     textColor: "{colors.primary-dark}"
-    borderColor: "{colors.primary-dark}"
   button-neutral:
     padding: 0px "{spacing.sm}"
     textColor: "{colors.primary}"
@@ -175,6 +172,9 @@ components:
   button-neutral-hover:
     textColor: "{colors.primary-dark}"
     backgroundColor: "{colors.neutral-95}"
+  icon-action:
+    size: 16px
+    textColor: "{colors.neutral-40}"
 ---
 
 ## Overview
@@ -209,6 +209,7 @@ The palette is built off company branding guidelines, with a focus on clean mini
 
 - **Ink (`{colors.neutral-10}`: #181818)** : The default text color for primary content, providing high contrast against the light surfaces, unless the on-{token} color is specified for a particular surface.
 - **Muted Ink (`{colors.neutral-40}`: #5C5C5C)** : Used for secondary text such as footnotes to create a clear visual hierarchy while maintaining readability.
+- **Link (`{colors.info}`: #0B5CAB)** : Used for hyperlinks and interactive text elements to create a clear visual indication of interactivity while maintaining harmony with the primary color palette.
 
 ## Typography
 
@@ -227,6 +228,12 @@ System font fallbacks are provided for Windows and MacOS plus a base sans serif,
 - **Body:** The workhorse of the type system, used for all main content and copy. It is designed for optimal readability at smaller sizes.
 - **Labels:** Used for form labels, input fields, and other UI elements that require concise text. The color is set to a mid-tone neutral to ensure it is legible without competing with primary content.
 - **Footnote:** Used for supplementary information, disclaimers, or less critical content. The color is a lighter neutral to visually differentiate it from the main body text while still maintaining readability.
+
+### Iconography
+
+- **`icon-action`**: A set of 16x16 glyph icons that identify labels and actions. The default implementation is a monochromatic line icon in `{colors.neutral-40}` to create a subtle, low-contrast element that does not compete with the primary product tabs for attention. These icons are used for small, inline actions such as search, edit, delete, or more options and can be placed as a prefix or suffix for buttons, inputs, and badges. When used in buttons and badges the icons must match the text color of the component, and when used in inputs the icons must be `{colors.neutral-40}` to create a subtle, low-contrast element that does not compete with the primary product tabs for attention.
+
+- **`icon-standard`**: Is a 32x32 rounded rectangle, 4px `{spacing.xxs}` padding, with glyph icon centered vertically and horizontal in the left over space. They are used for larger, standalone icons that represent the object entities used within the system as defined by Salesforce. For instance an opportunity is represented by a crown icon. The default implementation is a monochromatic filled icon in `{colors.on-primary}` on a `{colors.primary}` background with `{rounded.sm}` 4px radius to create a strong visual presence and clear contrast, however, salesforce uses an array of colors for background rectangle need to be WCAG accessible for a white icon. These icons are typically used in container headers or cards to visually relate the object referenced within the contents of the container.
 
 ## Layout & Spacing
 
@@ -299,7 +306,7 @@ The button padding is designed to create a comfortable clickable area while main
 - Reserve `{colors.primary}` for genuine primary CTAs and selected states (e.g., `pricing-tab-selected`). Don't use it as a decorative accent.
 - Keep type in **Peridot PE Variable** at variable weights — pick from 300, 400, 600, 700 to express hierarchy. Avoid intermediate weights outside this set.
 - Keep the page at **white canvas** with a single layer of subtle border (`{colors.border}`) to define sections and containers. Avoid using background colors on the page or section level.
-- Pair `button-brand` and `button-brand-outline` whenever a section needs both a primary action and a sales / secondary action.
+- Pair `button-brand` and `button-brand-outline` in `container-footers` whenever a section needs both a primary action and secondary action.
 - Use the `button-neutral` for all other interactions.
 
 ### Don't
